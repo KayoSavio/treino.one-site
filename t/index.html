@@ -26,6 +26,9 @@ code{word-break:break-all;color:#A7B8AF;font-size:12px}
 </main>
 <script>
 (function(){
+  // CHUTE: confirme o applicationId real no build.gradle do app (repo privado).
+  var ANDROID_PACKAGE="one.treino.app";
+  var PLAY_URL="https://play.google.com/store/apps/details?id="+ANDROID_PACKAGE;
   var GROUPS={chest:"Peito",shoulders:"Ombros",triceps:"Tríceps",back:"Costas",biceps:"Bíceps",quadriceps:"Quadríceps",hamstrings:"Posterior",glutes:"Glúteos",calves:"Panturrilha",core:"Core",cardio:"Cardio"};
   var EQUIP={bodyweight:"Peso do corpo",dumbbell:"Halteres",barbell:"Barra",kettlebell:"Kettlebell",band:"Elásticos",cable:"Polia",machine:"Máquina"};
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -50,8 +53,12 @@ code{word-break:break-all;color:#A7B8AF;font-size:12px}
     html+='<li><span class="n">'+(i+1)+'</span><span class="name">'+esc(x.m)+'<small>'+esc(GROUPS[x.g]||x.g||"")+' · '+esc(EQUIP[x.q]||x.q||"")+'</small></span><span class="spec">'+spec+'</span></li>';
   });
   html+='</ol>';
-  html+='<a class="btn primary" href="treino://t?c='+encodeURIComponent(code)+'">Abrir no treino.one</a>';
-  html+='<a class="btn secondary" href="https://github.com/KayoSavio/treino.one">Ainda não tem o app? Em breve na Google Play</a>';
+  var isAndroid=/Android/i.test(navigator.userAgent);
+  var openHref=isAndroid
+    ? 'intent://t?c='+encodeURIComponent(code)+'#Intent;scheme=treino;package='+ANDROID_PACKAGE+';S.browser_fallback_url='+encodeURIComponent(PLAY_URL)+';end'
+    : PLAY_URL;
+  html+='<a class="btn primary" href="'+esc(openHref)+'">Abrir no treino.one</a>';
+  html+='<a class="btn secondary" href="'+esc(PLAY_URL)+'">Ainda não tem o app? Baixe na Google Play</a>';
   html+='<p class="meta" style="font-size:13px">Se o botão não abrir o app, copie o código abaixo e use “Recebeu um treino?” na tela Hoje.<br><code>'+esc(code)+'</code></p>';
   app.innerHTML=html;
 })();
