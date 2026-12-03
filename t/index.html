@@ -16,7 +16,7 @@ li{display:flex;gap:14px;align-items:center;background:#0D1B17;border:1px solid 
 .n{width:30px;height:30px;border-radius:50%;background:#14251F;display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
 .name{flex:1}.name small{display:block;color:#A7B8AF}
 .spec{font-weight:800;white-space:nowrap}
-a.btn{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:16px;padding:16px;margin-bottom:10px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:16px;padding:16px;margin-bottom:10px}
 .primary{background:#C8F75A;color:#06110E}.secondary{background:#14251F;color:#F1F8F4;border:1px solid #294238}
 .err{background:#2b1418;border:1px solid #ff6b70;border-radius:16px;padding:16px}
 code{word-break:break-all;color:#A7B8AF;font-size:12px}
@@ -51,7 +51,7 @@ code{word-break:break-all;color:#A7B8AF;font-size:12px}
   });
   html+='</ol>';
   html+='<a class="btn primary" href="treino://t?c='+encodeURIComponent(code)+'">Abrir no treino.one</a>';
-  html+='<a class="btn secondary" href="https://github.com/KayoSavio/treino.one">Ainda não tem o app? Em breve na Google Play</a>';
+  html+='<div class="btn secondary">Ainda não tem o app? Em breve na Google Play</div>';
   html+='<p class="meta" style="font-size:13px">Se o botão não abrir o app, copie o código abaixo e use “Recebeu um treino?” na tela Hoje.<br><code>'+esc(code)+'</code></p>';
   app.innerHTML=html;
 })();
